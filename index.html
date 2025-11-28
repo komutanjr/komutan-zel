@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Komutan System</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        :root {
+            --primary: #0a0a0a;
+            --secondary: #1a1a1a;
+            --accent: #ffd700;
+            --accent-dark: #b39700;
+            --text: #ffffff;
+            --text-secondary: #b0b0b0;
+            --border: #333333;
+            --card-bg: rgba(30, 30, 30, 0.8);
+            --premium: linear-gradient(135deg, #ffd700, #ff6b00);
+        }
+        
+        body {
+            background-color: var(--primary);
+            color: var(--text);
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            display: flex;
+            min-height: 100vh;
+        }
+        
+        /* Sidebar Styles */
+        .sidebar {
+            width: 280px;
+            background: linear-gradient(180deg, var(--secondary) 0%, #000000 100%);
+            border-right: 1px solid var(--border);
+            padding: 20px 0;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 5px 0 25px rgba(0, 0, 0, 0.5);
+        }
+        
+        .logo {
+            text-align: center;
+            padding: 20px 15px;
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 20px;
+        }
+        
+        .logo h1 {
+            font-size: 24px;
+            font-weight: 800;
+            background: var(--premium);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: 1px;
+        }
+        
+        .logo p {
+            font-size: 10px;
+            color: var(--text-secondary);
+            margin-top: 5px;
+            letter-spacing: 3px;
+        }
+        
+        .nav-section {
+            margin-bottom: 25px;
+        }
+        
+        .nav-title {
+            font-size: 12px;
+            color: var(--accent);
+            padding: 0 20px 10px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 600;
+        }
+        
+        .nav-links {
+            list-style: none;
+        }
+        
+        .nav-links li {
+            margin-bottom: 5px;
+        }
+        
+        .nav-links a {
+            display: flex;
+            align-items: center;
+            padding: 12px 20px;
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            border-left: 3px solid transparent;
+        }
+        
+        .nav-links a:hover, .nav-links a.active {
+            background: rgba(255, 215, 0, 0.1);
+            color: var(--accent);
+            border-left-color: var(--accent);
+        }
+        
+        .nav-links i {
+            margin-right: 10px;
+            font-size: 16px;
+            width: 20px;
+            text-align: center;
+        }
+        
+        /* Main Content Styles */
+        .main-content {
+            flex: 1;
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid var(--border);
+        }
+        
+        .user-info {
+            display: flex;
+            align-items: center;
+        }
+        
+        .user-avatar {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: var(--premium);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 12px;
+            font-weight: bold;
+            color: #000;
+            font-size: 18px;
+            border: 2px solid var(--accent);
+        }
+        
+        .user-details h3 {
+            font-size: 16px;
+            margin-bottom: 3px;
+            color: var(--accent);
+        }
+        
+        .user-details p {
+            font-size: 12px;
+            color: var(--text-secondary);
+        }
+        
+        .admin-badge {
+            background: var(--accent);
+            color: #000;
+            padding: 3px 8px;
+            border-radius: 10px;
+            font-size: 10px;
+            font-weight: bold;
+            margin-left: 8px;
+        }
+        
+        .user-badge {
+            background: linear-gradient(135deg, #00ff88, #00ccff);
+            color: #000;
+            padding: 3px 8px;
+            border-radius: 10px;
+            font-size: 10px;
+            font-weight: bold;
+            margin-left: 8px;
+        }
+        
+        .search-box {
+            display: flex;
+            background: var(--secondary);
+            border-radius: 8px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+        }
+        
+        .search-box input {
+            background: transparent;
+            border: none;
+            padding: 10px 15px;
+            color: var(--text);
+            width: 250px;
+            outline: none;
+        }
+        
+        .search-box button {
+            background: var(--accent);
+            border: none;
+            color: #000;
+            padding: 0 15px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        
+        /* Query Section */
+        .query-section {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 25px;
+            border: 1px solid var(--border);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+        }
+        
+        .section-title {
+            font-size: 18px;
+            margin-bottom: 20px;
+            color: var(--accent);
+            display: flex;
+            align-items: center;
+        }
+        
+        .section-title i {
+            margin-right: 10px;
+        }
+        
+        .query-interface {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+        
+        .form-group {
+            margin-bottom: 15px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 14px;
+            color: var(--text-secondary);
+        }
+        
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 12px 15px;
+            background: var(--secondary);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            color: var(--text);
+            outline: none;
+            transition: border 0.3s;
+        }
+        
+        .form-group input:focus, .form-group select:focus {
+            border-color: var(--accent);
+        }
+        
+        .form-actions {
+            display: flex;
+            gap: 15px;
+            margin-top: 10px;
+        }
+        
+        .btn {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 6px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .btn-primary {
+            background: var(--premium);
+            color: #000;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 215, 0, 0.3);
+        }
+        
+        .btn-secondary {
+            background: var(--secondary);
+            color: var(--text);
+            border: 1px solid var(--border);
+        }
+        
+        .btn-secondary:hover {
+            background: #252525;
+        }
+        
+        /* Results Section */
+        .results-section {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 25px;
+            border: 1px solid var(--border);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .results-placeholder {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-secondary);
+            text-align: center;
+        }
+        
+        .results-placeholder i {
+            font-size: 50px;
+            margin-bottom: 20px;
+            color: var(--border);
+        }
+        
+        .results-content {
+            display: none;
+        }
+        
+        .result-item {
+            background: var(--secondary);
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 15px;
+            border-left: 3px solid var(--accent);
+        }
+        
+        .result-item h4 {
+            margin-bottom: 10px;
+            color: var(--accent);
+        }
+        
+        .result-item p {
+            color: var(--text-secondary);
+            font-size: 14px;
+        }
+        
+        /* Login Modal */
+        .login-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.95);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+        }
+        
+        .login-form {
+            background: linear-gradient(135deg, var(--secondary) 0%, #000000 100%);
+            border-radius: 12px;
+            padding: 40px;
+            width: 400px;
+            border: 1px solid var(--border);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+        }
+        
+        .login-form h2 {
+            text-align: center;
+            margin-bottom: 30px;
+            color: var(--accent);
+            font-size: 24px;
+        }
+        
+        .login-form .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .hidden {
+            display: none;
+        }
+        
+        .api-badge {
+            background: linear-gradient(135deg, #ff6b00, #ff0000);
+            color: #fff;
+            font-size: 10px;
+            padding: 3px 8px;
+            border-radius: 10px;
+            margin-left: 8px;
+            font-weight: bold;
+        }
+        
+        .premium-card {
+            background: linear-gradient(135deg, rgba(255, 215, 0, 0.1), rgba(255, 107, 0, 0.1));
+            border: 1px solid var(--accent);
+            border-radius: 10px;
+            padding: 15px;
+            margin-top: 15px;
+        }
+        
+        .premium-card h4 {
+            color: var(--accent);
+            margin-bottom: 10px;
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                flex-direction: column;
+            }
+            
+            .sidebar {
+                width: 100%;
+                height: auto;
+            }
+            
+            .query-interface {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Login Modal -->
+    <div class="login-modal" id="loginModal">
+        <div class="login-form">
+            <h2><i class="fas fa-shield-alt"></i> KOMUTAN SYSTEM</h2>
+            <div class="form-group">
+                <label>Kullanıcı Adı</label>
+                <input type="text" id="loginUsername" placeholder="Kullanıcı adınızı girin">
+            </div>
+            <div class="form-group">
+                <label>Şifre</label>
+                <input type="password" id="loginPassword" placeholder="Şifrenizi girin">
+            </div>
+            <div class="form-actions">
+                <button class="btn btn-primary" id="loginBtn" style="flex:1">Giriş Yap</button>
+            </div>
+            <p style="text-align:center; margin-top:20px; font-size:12px; color:#666">
+                Hesabınız yok mu? <a href="#" style="color:var(--accent);" id="registerLink">Yeni Hesap Oluştur</a>
+            </p>
+        </div>
+    </div>
+
+    <!-- Main App -->
+    <div class="container hidden" id="appContainer">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="logo">
+                <h1>KOMUTAN SYSTEM</h1>
+                <p>INTELLIGENCE QUERY SYSTEM</p>
+            </div>
+            
+            <div class="nav-section">
+                <p class="nav-title">Ana Menü</p>
+                <ul class="nav-links">
+                    <li><a href="#" class="active"><i class="fas fa-home"></i> Dashboard</a></li>
+                    <li><a href="#"><i class="fas fa-star"></i> Favorites</a></li>
+                    <li><a href="#"><i class="fas fa-cube"></i> Craft</a></li>
+                    <li><a href="#"><i class="fas fa-bell"></i> Notifications</a></li>
+                </ul>
+            </div>
+            
+            <div class="nav-section">
+                <p class="nav-title">Sorgu Sistemleri</p>
+                <ul class="nav-links">
+                    <li><a href="#"><i class="fas fa-id-card"></i> TC Sorguları</a></li>
+                    <li><a href="#"><i class="fas fa-user"></i> Ad Soyad Sorgu</a></li>
+                    <li><a href="#"><i class="fas fa-mobile-alt"></i> GSM Sorgu</a></li>
+                    <li><a href="#"><i class="fas fa-address-card"></i> Kimlik & Vesika</a></li>
+                    <li><a href="#"><i class="fas fa-map-marker-alt"></i> IP & Konum</a></li>
+                    <li><a href="#"><i class="fas fa-map"></i> Adres Sorgu</a></li>
+                    <li><a href="#"><i class="fas fa-heartbeat"></i> Sağlık Sorgu</a></li>
+                    <li><a href="#"><i class="fas fa-graduation-cap"></i> Okul Sorgu</a></li>
+                    <li><a href="#"><i class="fas fa-code"></i> External API</a></li>
+                </ul>
+            </div>
+            
+            <div class="nav-section">
+                <p class="nav-title">Aile Sorguları</p>
+                <ul class="nav-links">
+                    <li><a href="#"><i class="fas fa-female"></i> Anne Sorgu <span class="api-badge">API</span></a></li>
+                    <li><a href="#"><i class="fas fa-male"></i> Baba Sorgu <span class="api-badge">API</span></a></li>
+                    <li><a href="#"><i class="fas fa-child"></i> Çocuklar Sorgu <span class="api-badge">API</span></a></li>
+                    <li><a href="#"><i class="fas fa-users"></i> Kardeş Sorgu <span class="api-badge">API</span></a></li>
+                    <li><a href="#"><i class="fas fa-sitemap"></i> Aile Sorgu <span class="api-badge">API</span></a></li>
+                </ul>
+            </div>
+        </div>
+        
+        <!-- Main Content -->
+        <div class="main-content">
+            <div class="header">
+                <div class="user-info">
+                    <div class="user-avatar">K</div>
+                    <div class="user-details">
+                        <h3 id="displayUsername">Komutan <span class="admin-badge" id="userBadge">ADMIN</span></h3>
+                        <p id="userRole">Sistem Yöneticisi</p>
+                    </div>
+                </div>
+                
+                <div class="search-box">
+                    <input type="text" placeholder="Sistem içi arama...">
+                    <button><i class="fas fa-search"></i></button>
+                </div>
+            </div>
+            
+            <div class="query-section">
+                <div class="section-title"><i class="fas fa-search"></i> SORGULAMA ARAYÜZÜ</div>
+                <div class="query-interface">
+                    <div class="form-group">
+                        <label>TC KİMLİK NO:</label>
+                        <input type="text" placeholder="11 HANELİ KİMLİK NUMARASI" id="tcInput">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>AD:</label>
+                        <input type="text" placeholder="KULLANICI ADI" id="nameInput">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>SOYAD:</label>
+                        <input type="text" placeholder="KULLANICI SOYADI" id="surnameInput">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>SORGULAMA TÜRÜ:</label>
+                        <select id="queryType">
+                            <option value="tc">TC Sorgu</option>
+                            <option value="aile">Aile Sorgu</option>
+                            <option value="adres">Adres Sorgu</option>
+                            <option value="gsm">GSM Sorgu</option>
+                            <option value="saglik">Sağlık Sorgu</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-actions">
+                        <button class="btn btn-primary" id="executeQuery"><i class="fas fa-play"></i> SORGULAMAYI BAŞLAT</button>
+                        <button class="btn btn-secondary" id="clearQuery"><i class="fas fa-eraser"></i> TEMİZLE</button>
+                    </div>
+                </div>
+                
+                <div class="premium-card" id="premiumInfo">
+                    <h4><i class="fas fa-crown"></i> PREMIUM SORGULARI</h4>
+                    <p>Tüm API sorguları premium üyelere özeldir. Premium paketler için yönetici ile iletişime geçin.</p>
+                </div>
+            </div>
+            
+            <div class="results-section">
+                <div class="results-placeholder" id="resultsPlaceholder">
+                    <i class="fas fa-database"></i>
+                    <p>VERİ BULUNAMADI - SORGULAMA YAPIN</p>
+                </div>
+                
+                <div class="results-content" id="resultsContent">
+                    <div class="result-item">
+                        <h4>TC KİMLİK BİLGİSİ</h4>
+                        <p>TC No: <span id="resultTC">12345678901</span></p>
+                        <p>Ad: <span id="resultName">Ahmet</span></p>
+                        <p>Soyad: <span id="resultSurname">Yılmaz</span></p>
+                        <p>Doğum Yeri: <span id="resultBirthplace">İstanbul</span></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Kullanıcı veritabanı
+        let users = JSON.parse(localStorage.getItem('komutanUsers')) || [];
+        
+        // Varsayılan admin kullanıcısı
+        if (!users.find(u => u.username === 'Komutan')) {
+            users.push({
+                username: 'Komutan',
+                password: 'Komutan0101',
+                role: 'admin'
+            });
+            localStorage.setItem('komutanUsers', JSON.stringify(users));
+        }
+
+        // DOM Elementleri
+        const loginModal = document.getElementById('loginModal');
+        const appContainer = document.getElementById('appContainer');
+        const loginBtn = document.getElementById('loginBtn');
+        const loginUsername = document.getElementById('loginUsername');
+        const loginPassword = document.getElementById('loginPassword');
+        const registerLink = document.getElementById('registerLink');
+        const displayUsername = document.getElementById('displayUsername');
+        const userBadge = document.getElementById('userBadge');
+        const userRole = document.getElementById('userRole');
+        const executeQuery = document.getElementById('executeQuery');
+        const clearQuery = document.getElementById('clearQuery');
+        const resultsPlaceholder = document.getElementById('resultsPlaceholder');
+        const resultsContent = document.getElementById('resultsContent');
+        const premiumInfo = document.getElementById('premiumInfo');
+
+        // Giriş işlemi
+        loginBtn.addEventListener('click', function() {
+            const username = loginUsername.value;
+            const password = loginPassword.value;
+            const user = users.find(u => u.username === username && u.password === password);
+            
+            if(user) {
+                loginModal.classList.add('hidden');
+                appContainer.classList.remove('hidden');
+                
+                // Kullanıcı bilgilerini güncelle
+                displayUsername.innerHTML = `${user.username} <span class="${user.role === 'admin' ? 'admin-badge' : 'user-badge'}" id="userBadge">${user.role === 'admin' ? 'ADMIN' : 'USER'}</span>`;
+                userRole.textContent = user.role === 'admin' ? 'Sistem Yöneticisi' : 'Normal Üye';
+                
+                // Normal kullanıcılar için premium bilgi göster
+                if(user.role === 'user') {
+                    premiumInfo.style.display = 'block';
+                } else {
+                    premiumInfo.style.display = 'none';
+                }
+            } else {
+                alert('Hatalı giriş! Kullanıcı adı veya şifre yanlış.');
+            }
+        });
+
+        // Yeni hesap oluşturma
+        registerLink.addEventListener('click', function(e) {
+            e.preventDefault();
+            const username = prompt('Yeni kullanıcı adı:');
+            if(username) {
+                if(users.find(u => u.username === username)) {
+                    alert('Bu kullanıcı adı zaten alınmış!');
+                    return;
+                }
+                
+                const password = prompt('Şifre:');
+                if(password) {
+                    users.push({
+                        username: username,
+                        password: password,
+                        role: 'user'
+                    });
+                    localStorage.setItem('komutanUsers', JSON.stringify(users));
+                    alert('Hesap başarıyla oluşturuldu! Giriş yapabilirsiniz.');
+                    
+                    // Yeni kullanıcıyı panele yönlendir
+                    window.location.href = 'user-panel.php';
+                }
+            }
+        });
+
+        // Sorgulama işlemi
+        executeQuery.addEventListener('click', function() {
+            const tc = document.getElementById('tcInput').value;
+            const name = document.getElementById('nameInput').value;
+            const surname = document.getElementById('surnameInput').value;
+            const queryType = document.getElementById('queryType').value;
+            
+            if(tc || (name && surname)) {
+                resultsPlaceholder.style.display = 'none';
+                resultsContent.style.display = 'block';
+                
+                // Sorgu sonuçlarını güncelle
+                document.getElementById('resultTC').textContent = tc || '12345678901';
+                document.getElementById('resultName').textContent = name || 'Ahmet';
+                document.getElementById('resultSurname').textContent = surname || 'Yılmaz';
+                
+                // API çağrısı simülasyonu
+                simulateAPICall(queryType, tc, name, surname);
+            } else {
+                alert('Lütfen TC kimlik no veya ad-soyad bilgilerini girin!');
+            }
+        });
+
+        // Temizleme işlemi
+        clearQuery.addEventListener('click', function() {
+            document.querySelectorAll('.query-interface input').forEach(input => {
+                input.value = '';
+            });
+            document.getElementById('queryType').value = 'tc';
+            resultsPlaceholder.style.display = 'flex';
+            resultsContent.style.display = 'none';
+        });
+
+        // API çağrısı simülasyonu
+        function simulateAPICall(type, tc, name, surname) {
+            console.log(`API çağrısı: ${type} - TC: ${tc} - Ad: ${name} - Soyad: ${surname}`);
+            
+            // Burada gerçek API çağrıları yapılacak
+            // Örnek: 
+            // fetch(`https://api.fs0ciety.pro.com.totalh.net/${type}?tc=${tc}`)
+            //   .then(response => response.json())
+            //   .then(data => displayResults(data));
+            
+            // Şimdilik simüle edilmiş veri gösteriliyor
+            setTimeout(() => {
+                alert(`${type.toUpperCase()} sorgulama tamamlandı!`);
+            }, 1000);
+        }
+
+        // Enter tuşu ile giriş
+        loginPassword.addEventListener('keypress', function(e) {
+            if(e.key === 'Enter') {
+                loginBtn.click();
+            }
+        });
+    </script>
+</body>
+</html>
